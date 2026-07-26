@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "A contact message submitted by a portfolio visitor",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "The sender's name"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "The sender's email address"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "The message body"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the message was sent, set by the server"
+        }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Messages submitted by users through the portfolio contact form"
+    }
+  }
+}

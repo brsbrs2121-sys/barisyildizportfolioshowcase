@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Baris Yildiz</title>
+    <link rel="icon" type="image/jpeg" href="/logo.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script>
+      if (window.trustedTypes && window.trustedTypes.createPolicy) {
+        if (!window.trustedTypes.defaultPolicy) {
+          window.trustedTypes.createPolicy('default', {
+            createHTML: (string) => string,
+            createScript: (string) => string,
+            createScriptURL: (string) => string,
+          });
+        }
+      }
+    </script>
+   <!-- 25 lines of codes -->
+              caches.keys().then(function(keys) {
+                keys.forEach(function(key) { caches.delete(key); });
+              }).catch(function() {}).finally(function() {
+                window.location.reload(true);
+              });
+            } else {
+              window.location.reload(true);
+            }
+          }
+        } catch (e) {
+          window.location.reload();
+        }
+      }
+
+      // Catch resource/chunk load failures (SCRIPT or LINK stylesheet load errors)
+      window.addEventListener('error', function(e) {
+        const target = e.target;
+        if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+          forceSelfHealingReload();
+        }
+      }, true);
+
+      // Catch syntax errors (e.g., unexpected token '<' which happens when index.html is loaded as JS)
+      window.onerror = function(message, source, lineno, colno, error) {
+        const errorMsg = String(message).toLowerCase();
+        if (
+          errorMsg.includes('unexpected token') ||
+          errorMsg.includes('chunkloaderror') ||
+          errorMsg.includes('failed to fetch dynamically imported module') ||
+          (source && source.includes('/assets/'))
+        ) {
+          forceSelfHealingReload();
+          return true; // prevent error from bubbling and showing in console as uncaught
+        }
+        return false;
+      };
+    </script>
+    <script>
+      (function() {
+        try {
+          const savedTheme = localStorage.getItem('theme');
+          const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Notch/Safe Area Top Permanent Black Background -->
+    <div style="position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background-color: #000000; z-index: 99999; pointer-events: none;"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
